@@ -1,0 +1,112 @@
+                                                   Derived Variables               18:53 Monday, December 14, 2026     1
+
+                                         Credit         Age
+                                  Obs    ScoreGroup     Group     antiquity    level
+
+                                    1    Poor           Adult        Sen       Classic
+                                    2    Very Good      Adult        Mid       Classic
+                                    3    Poor           Adult        Mid       Classic
+                                    4    Good           Adult        New       Gold
+                                    5    Poor           Adult        Mid       Gold
+                                    6    Poor           Senior       Mid       Platinu
+                                    7    Poor           Adult        Mid       Classic
+                                    8    Exceptional    Adult        Sen       Silver
+                                    9    Good           Adult        New       Gold
+                                   10    Poor           Adult        New       Gold
+                                   11    Poor           Youth        Mid       Platinu
+                                   12    Very Good      Adult        Sen       Gold
+                                   13    Fair           Adult        New       Gold
+                                   14    Fair           Youth        New       Classic
+                                   15    Very Good      Senior       New       Silver
+                                   16    Poor           Youth        New       Gold
+                                   17    Very Good      Senior       Mid       Platinu
+                                   18    Poor           Adult        New       Gold
+                                   19    Poor           Adult        New       Classic
+                                   20    Poor           Youth        Sen       Gold
+                                   21    Poor           Senior       Mid       Classic
+                                   22    Fair           Adult        Mid       Gold
+                                   23    Very Good      Adult        Mid       Silver
+                                   24    Poor           Adult        Mid       Gold
+                                   25    Very Good      Adult        Sen       Classic
+                                   26    Exceptional    Adult        Sen       Gold
+                                   27    Good           Adult        Sen       Gold
+                                   28    Very Good      Adult        New       Platinu
+                                   29    Very Good      Senior       Mid       Silver
+                                   30    Good           Senior       New       Classic
+                                   31    Poor           Youth        Sen       Silver
+                                   32    Fair           Adult        Mid       Silver
+                                   33    Poor           Senior       Mid       Gold
+                                   34    Poor           Senior       Sen       Classic
+                                   35    Good           Adult        Sen       Gold
+                                   36    Poor           Senior       New       Classic
+                                   37    Very Good      Adult        New       Gold
+                                   38    Poor           Adult        New       Gold
+                                   39    Poor           Adult        New       Gold
+                                   40    Very Good      Adult        Mid       Classic
+                                   41    Poor           Adult        New       Platinu
+                                   42    Exceptional    Adult        Sen       Gold
+                                   43    Very Good      Senior       Sen       Classic
+                                   44    Poor           Adult        Mid       Gold
+                                   45    Poor           Adult        Sen       Silver
+                                   46    Poor           Adult        Mid       Classic
+                                   47    Exceptional    Adult        New       Classic
+                                   48    Poor           Senior       New       Classic
+                                   49    Poor           Senior       Sen       Platinu
+                                   50    Fair           Adult        Sen       Classic
+                                   51    Very Good      Senior       New       Platinu
+                                   52    Good           Adult        Sen       Gold
+                                   53    Poor           Youth        Mid       Classic
+                                   54    Good           Youth        Mid       Classic
+                                   55    Good           Senior       New       Classic
+                                   56    Poor           Adult        Sen       Silver
+                                   57    Poor           Adult        Sen       Classic
+                                   58    Poor           Adult        Sen       Classic
+                                   59    Poor           Senior       New       Silver
+                                   60    Poor           Adult        New       Classic
+
+                                           Default exited for IsActiveMember       18:53 Monday, December 14, 2026     2
+
+                                               Is                           Default_
+                                   Obs    ActiveMember    freq    exited     exited
+
+                                    1           0          32        9       0.28125
+                                    2           1          28       10       0.35714
+
+                                              Default exited for HasCrCard         18:53 Monday, December 14, 2026     3
+
+                                               Has
+                                               Cr                       Default_
+                                       Obs    Card    freq    exited     exited
+
+                                        1       0      18        3       0.16667
+                                        2       1      42       16       0.38095
+
+                                            Default exited for NumOfProducts       18:53 Monday, December 14, 2026     4
+
+                                               Num
+                                               Of                         Default_
+                                     Obs    Products    freq    exited     exited
+
+                                      1         1        19        4       0.21053
+                                      2         2        20        5       0.25000
+                                      3         3        16        7       0.43750
+                                      4         4         5        3       0.60000
+
+                                               Default exited for Gender           18:53 Monday, December 14, 2026     5
+
+                                                                         Default_
+                                      Obs    Gender    freq    exited     exited
+
+                                       1     Female     27        7       0.25926
+                                       2     Male       33       12       0.36364
+
+                                              Default exited for Geography         18:53 Monday, December 14, 2026     6
+
+                                                                           Default_
+                                     Obs    Geography    freq    exited     exited
+
+                                      1      France       22        4       0.18182
+                                      2      Germany      21        9       0.42857
+                                      3      Spain        17        6       0.35294
+
+

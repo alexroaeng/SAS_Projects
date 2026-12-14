@@ -1,0 +1,9 @@
+{
+  "_captured_at": "2026-12-14T18:54:00Z",
+  "_captured_run_id": "r_3ad9b23a2de34aca8ca7ab025fadbfb1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": ["NOTE: The data set CH.DS_ORIGINAL has 60 observations and 14 variables.", "NOTE: The data set CH.DS1 has 60 observations and 14 variables.", "NOTE: The data set CH.DS1CREDITSCORE has 52 observations and 14 variables."],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

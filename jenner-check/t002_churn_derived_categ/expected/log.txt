@@ -1,0 +1,300 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Environment substitution: the original reads Churn_Modelling.csv with PROC IMPORT
+5             from a SAS Studio path; here a 60-row sample with the same columns is inline. */
+6          libname CH '.';
+NOTE: Libref CH was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_5d8e9dbf6de04381a90cee854c6695a6
+7
+8          data ch.ds_original;
+9            infile datalines dsd truncover;
+10           length Surname $12 Geography $8 Gender $6;
+11           input RowNumber CustomerId Surname $ CreditScore Geography $ Gender $ Age Tenure Balance NumOfProducts HasCrCard IsActiveMember EstimatedSalary Exited;
+12           datalines;
+73         ;
+74         run;
+
+NOTE: The data set CH.DS_ORIGINAL has 60 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         data ch.ds1; set ch.ds_original; run;
+
+NOTE: There were 60 observations read from the data set CH.DS_ORIGINAL.
+NOTE: The data set CH.DS1 has 60 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+77
+78         /*Creation of all derived variables
+79         Age Group
+80         Band of age to classified the popullation of the dataset
+81         https://www.statcan.gc.ca/eng/concepts/definitions/age2
+82         0-14 Children
+83         15-24 Youth
+84         25-65 Adult
+85         >65 Seniors*
+86         Credit Score
+87         Classification credit score
+88         https://www.experian.com/blogs/ask-experian/credit-education/score-basics/what-is-a-good-credit-score/
+89         300-579 Poor
+90         580-669 Fair
+91         670-739 Good
+92         740-799 Very Good
+93         800-850 Exceptional
+94         antiquity->
+95         Tenure
+96         0-3 New
+97         3-6 Mid
+98         >7 Senior
+99         Level
+100        Balance
+101        0-49999 clasicc
+102        50000-99999 silver
+103        100000-179999 Gold
+104        >180000 Platinum
+105        */
+106
+107
+108        /* inserting derivate variables on ds1 important step before running the multicollinearity  */
+109
+110
+111        data ch.ds1;
+112
+113          length AgeGroup $10.;
+114          length CreditScoreGroup $15.;
+115          retain RowNumber	CustomerId	Surname	CreditScore	Geography	Gender	Age	AgeGroup Tenure	Balance	NumOfProducts	HasCrCard	IsActiveMember	EstimatedSalary	Exited;
+116          set ch.ds1;
+117          if Age <= 14 then AgeGroup = "Children";
+118          else if Age >14 and Age <= 24 then Agegroup = "Youth";
+119          else if Age>24 and Age<= 65 then AgeGroup="Adult";
+120          else if Age>65 then AgeGroup="Senior";
+121
+122          if CreditScore <= 579 then CreditScoreGroup = "Poor";
+123          else if CreditScore >579 and CreditScore <= 669 then CreditScoreGroup = "Fair";
+124          else if CreditScore>669 and CreditScore<= 739 then CreditScoreGroup="Good";
+125          else if CreditScore>739 and CreditScore<=799 then CreditScoreGroup="Very Good";
+126          else if CreditScore>799 then CreditScoreGroup="Exceptional";
+127
+128          if tenure <= 3 then antiquity = "New";
+129          else if tenure >3 and tenure <= 6 then antiquity = "Mid";
+130          else if tenure>6 then antiquity="Senior";
+131
+132           if Balance <= 49999 then level = "Classic";
+133          else if Balance >49999 and Balance <=99999  then level = "Silver";
+134          else if Balance>99999 and Balance <=179999 then level="Gold";
+135          else if Balance>179999 then level="Platinum";
+136
+137        run;
+
+NOTE: There were 60 observations read from the data set CH.DS1.
+NOTE: The data set CH.DS1 has 60 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+138
+139        /* ######needs to be run for  inser the dev variables on ds  above */
+140
+141        proc print data=ch.ds1;
+142          var 	 CreditScoreGroup AgeGroup  antiquity	 level;
+143          title 'Derived Variables';
+144        run;
+
+NOTE: There were 60 observations read from the data set CH.DS1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+145
+146        /* derivate colums variables CreditScoreGroup AgeGroup  antiquity	 level;	 */
+147
+148
+149
+150
+151        /* Bi Variate analysis for every categorical IV with the DV
+152        Bar chart for every var. X axis is the IV and Y axis is the % of 1's in the DV. */
+153
+154
+155
+156
+157
+158
+159        /*macro for bicariate analisys over non continuos  variables  */
+160
+161
+162        %macro mBivariateCateg(var);
+163        	proc sql;
+164        	Create table &var._tab as
+165        	select &var, count(*) as freq,
+166        	sum(exited) as exited
+167        	from ch.ds1
+168        	group by &var;
+169        	quit;
+170
+171        	data &var._tab;
+172        	set &var._tab;
+173        		Default_exited = exited/freq;
+174        	run;
+175
+176        	proc SGPLOT data = &var._tab;
+177        	vbar &var/ response=Default_exited stat=mean;
+178        	title "Default exited for &var";
+179        	run;
+180
+181        	proc print data =&var._tab;
+182        	run;
+183        %mend mBivariateCateg;
+184
+185
+186        %mBivariateCateg(IsActiveMember);
+NOTE: Table WORK.ISACTIVEMEMBER_TAB created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.ISACTIVEMEMBER_TAB.
+NOTE: The data set WORK.ISACTIVEMEMBER_TAB has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.11 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.ISACTIVEMEMBER_TAB.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+187        %mBivariateCateg(HasCrCard);
+NOTE: Table WORK.HASCRCARD_TAB created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.HASCRCARD_TAB.
+NOTE: The data set WORK.HASCRCARD_TAB has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.HASCRCARD_TAB.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+188        %mBivariateCateg(NumOfProducts);
+NOTE: Table WORK.NUMOFPRODUCTS_TAB created, with 4 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.NUMOFPRODUCTS_TAB.
+NOTE: The data set WORK.NUMOFPRODUCTS_TAB has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.NUMOFPRODUCTS_TAB.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+189        %mBivariateCateg(Gender);
+NOTE: Table WORK.GENDER_TAB created, with 2 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.GENDER_TAB.
+NOTE: The data set WORK.GENDER_TAB has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.GENDER_TAB.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+190        %mBivariateCateg(Geography);
+NOTE: Table WORK.GEOGRAPHY_TAB created, with 3 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.GEOGRAPHY_TAB.
+NOTE: The data set WORK.GEOGRAPHY_TAB has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.GEOGRAPHY_TAB.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+

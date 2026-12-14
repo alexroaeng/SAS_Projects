@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_churn_derived_categ",
+  "source_file": "finalprogramchurn.sas",
+  "source_blob_sha": "9cf7e95e1f2a0c8e90d2f9cc1d4a51891cc57b11",
+  "source_commit": "73a1a2a40e181cf0f89708275bd7e7344550b43a",
+  "notes": "Derived variable bands (age, credit score, tenure, balance level) and the mBivariateCateg macro with its five calls; same 60-row inline sample replacing PROC IMPORT, libname path rewritten"
+}

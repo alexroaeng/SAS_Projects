@@ -1,0 +1,249 @@
+                                                   The Jenner System               18:53 Monday, December 14, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        CH.DS1                 Observations          60
+                         Member Type          DATA                   Variables             14
+                         Engine               PARQUET                Indexes               0
+                         Created              12/14/2026 18:53:41    Observation Length    120
+                         Last Modified        12/14/2026 18:53:41    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                          Data Set Page Size  16384
+                                          Max Obs per Page    136
+                                          Filename            ././ds1.parquet
+                                          Release Created     1.5.141
+                                          Host Created        LINUX
+                                          Inode Number        3704761
+                                          Access Permission   rw-r--r--
+                                          File Size (bytes)   10602
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                           #    Variable           Type    Len
+
+                                           7    Age                Num       8
+                                           9    Balance            Num       8
+                                           6    CreditScore        Num       8
+                                           5    CustomerId         Num       8
+                                          13    EstimatedSalary    Num       8
+                                          14    Exited             Num       8
+                                           3    Gender             Char      6
+                                           2    Geography          Char      8
+                                          11    HasCrCard          Num       8
+                                          12    IsActiveMember     Num       8
+                                          10    NumOfProducts      Num       8
+                                           4    RowNumber          Num       8
+                                           1    Surname            Char     12
+                                           8    Tenure             Num       8
+
+                                                   The Jenner System               18:53 Monday, December 14, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  Age
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean               49.1333333    Sum Observations          2948
+                            Std Deviation       16.128159    Variance            260.117514
+                            Skewness            -0.300488    Kurtosis             -1.272414
+                            Uncorrected SS         160192    Corrected SS        15346.9333
+                            Coeff Variation    32.8252898    Std Error Mean      2.08213638
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     49.13333     Std Deviation           16.12816
+                                 Median   51.50000     Variance               260.11751
+                                 Mode     66.00000     Range                   49.00000
+                                                       Interquartile Range     30.50000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  23.59756    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          70.0
+                                                 99%               70.0
+                                                 95%               69.5
+                                                 90%               69.0
+                                                 75% Q3            65.5
+                                                 50% Median        51.5
+                                                 25% Q1            35.0
+                                                 10%               24.0
+                                                 5%                23.0
+                                                 1%                21.0
+                                                 0% Min            21.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             21       54           69       51
+                                             21       11           69       55
+                                             23       31           70       21
+                                             23       14           70       29
+                                             24       53           70       34
+
+                                                   The Jenner System               18:53 Monday, December 14, 2026     3
+
+                                                The UNIVARIATE Procedure
+                                                 Variable:  CreditScore
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean               602.016667    Sum Observations         36121
+                            Std Deviation      142.169568    Variance            20212.1862
+                            Skewness           -0.0081628    Kurtosis             -1.471165
+                            Uncorrected SS       22937963    Corrected SS        1192518.98
+                            Coeff Variation    23.6155536    Std Error Mean      18.3540123
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     602.0167     Std Deviation          142.16957
+                                 Median   568.5000     Variance                   20212
+                                 Mode     389.0000     Range                  433.00000
+                                                       Interquartile Range    279.00000
+
+                         Note: The mode displayed is the smallest of 7 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  32.80028    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         822.0
+                                                 99%              822.0
+                                                 95%              809.0
+                                                 90%              780.0
+                                                 75% Q3           743.5
+                                                 50% Median       568.5
+                                                 25% Q1           464.5
+                                                 10%              410.5
+                                                 5%               397.0
+                                                 1%               389.0
+                                                 0% Min           389.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                            389       60          799       51
+                                            389       57          803       47
+                                            392       38          815        8
+                                            402        6          815       42
+                                            406       59          822       26
+
+                                                   Correlation Matrix              18:53 Monday, December 14, 2026     4
+
+                                                   The CORR Procedure
+
+                     6  Variables:  Exited   CreditScore Age      Tenure   Balance  EstimatedSalary
+
+
+                                                   Simple Statistics
+
+              Variable                N          Mean      Std Dev         Sum      Minimum       Maximum
+
+              Exited                 60       0.31667      0.46910    19.00000      0.00000       1.00000
+              CreditScore            60     602.01667    142.16957       36121    389.00000     822.00000
+              Age                    60      39.18333     10.06671        2351     21.00000      60.00000
+              Tenure                 60       4.60000      2.73211   276.00000      0.00000      10.00000
+              Balance                60   88980.38333  69291.04368     5338823      0.00000  199375.00000
+              EstimatedSalary        60  109384.28333  55255.07495     6563057  11008.50000  196665.50000
+
+
+                                        Pearson Correlation Coefficients, N = 60
+                                              Prob > |r| under H0: Rho=0
+
+                                Exited   CreditScore           Age        Tenure       Balance  EstimatedSalary
+
+         Exited                1.00000      -0.14240       0.06646      -0.03174      -0.13659         -0.03324
+                                              0.2778        0.6139        0.8098        0.2981           0.8009
+
+         CreditScore          -0.14240       1.00000       0.22130       0.11814       0.05962          0.03587
+                                0.2778                      0.0893        0.3686        0.6509           0.7855
+
+         Age                   0.06646       0.22130       1.00000       0.02428       0.14109         -0.06436
+                                0.6139        0.0893                      0.8539        0.2822           0.6251
+
+         Tenure               -0.03174       0.11814       0.02428       1.00000      -0.05206          0.23405
+                                0.8098        0.3686        0.8539                      0.6928           0.0719
+
+         Balance              -0.13659       0.05962       0.14109      -0.05206       1.00000         -0.10296
+                                0.2981        0.6509        0.2822        0.6928                         0.4337
+
+         EstimatedSalary      -0.03324       0.03587      -0.06436       0.23405      -0.10296          1.00000
+                                0.8009        0.7855        0.6251        0.0719        0.4337
+                                                Avg CreditScore Excited            18:53 Monday, December 14, 2026     5
+
+                                                                     Avg
+                                                                  Credit
+                                                Obs    Exited      Score
+
+                                                 1        0      615.683
+                                                 2        1      572.526
+
+                                                    Avg Age Excited                18:53 Monday, December 14, 2026     6
+
+                                                Obs    Exited     AvgAge
+
+                                                 1        0      38.7317
+                                                 2        1      40.1579
+
+                                                   Avg Tenure Excited              18:53 Monday, December 14, 2026     7
+
+                                                                     Avg
+                                                Obs    Exited     Tenure
+
+                                                 1        0      4.65854
+                                                 2        1      4.47368
+
+                                              Avg EstimatedSalary Excited          18:53 Monday, December 14, 2026     8
+
+                                                                   Avg
+                                                                Estimated
+                                               Obs    Exited      Salary
+
+                                                1        0      110624.23
+                                                2        1      106708.61
+
+
