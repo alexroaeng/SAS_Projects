@@ -1,0 +1,9 @@
+{
+  "_captured_at": "2026-12-14T18:54:00Z",
+  "_captured_run_id": "r_5d8e9dbf6de04381a90cee854c6695a6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": ["NOTE: The data set CH.DS_ORIGINAL has 60 observations and 14 variables.", "NOTE: The data set CH.DS1 has 60 observations and 14 variables.", "NOTE: The data set CH.DS1 has 60 observations and 18 variables.", "NOTE: The data set WORK.GEOGRAPHY_TAB has 3 observations and 4 variables."],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

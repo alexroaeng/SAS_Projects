@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_churn_explore",
+  "source_file": "finalprogramchurn.sas",
+  "source_blob_sha": "9cf7e95e1f2a0c8e90d2f9cc1d4a51891cc57b11",
+  "source_commit": "73a1a2a40e181cf0f89708275bd7e7344550b43a",
+  "notes": "Exploration, age/credit-score outlier treatment, correlation matrix and the mBivariateCont macro (lines 1-236 of the source); PROC IMPORT of Churn_Modelling.csv replaced by a 60-row inline sample with the same columns, libname path rewritten"
+}
